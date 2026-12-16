@@ -10,6 +10,8 @@ import static org.firstinspires.ftc.teamcode.Hardware.Constants.FLOWERSRIGHT_DOW
 import static org.firstinspires.ftc.teamcode.Hardware.Constants.FLOWERSRIGHT_UP_POS;
 import static org.firstinspires.ftc.teamcode.Hardware.Constants.TRANSFER_CLOSED_POS;
 import static org.firstinspires.ftc.teamcode.Hardware.Constants.TRANSFER_OPEN_POS;
+import static org.firstinspires.ftc.teamcode.Hardware.Constants.ANGLE_CLOSE_POS;
+import static org.firstinspires.ftc.teamcode.Hardware.Constants.ANGLE_OPEN_POS;
 
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,6 +19,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import java.util.List;
 
@@ -32,28 +36,38 @@ public class Hardware {
     // Servos Subsystems
     public Servo transferServo;
     public Servo flowersLeftServo, flowersRightServo;
-    public Servo  defenseLeftServo, defenseRightServo;
-
+    public Servo defenseLeftServo, defenseRightServo;
+    public Servo angleServo;
 
     // Hubs (For reading optimization)
     private List<LynxModule> allHubs;
 
+    // Battery Voltage Sensor (cached periodically to avoid loop overhead)
+    public VoltageSensor batteryVoltageSensor;
+    private final ElapsedTime voltageTimer = new ElapsedTime();
+    private double cachedBatteryVoltage = Constants.NOMINAL_VOLTAGE;
+    private static final double VOLTAGE_CACHE_MS = 250.0;
+
     // Hardware Constants
-    //Transfer
+    // Transfer
     public static final double TRANSFER_CLOSED = TRANSFER_CLOSED_POS;
     public static final double TRANSFER_OPEN = TRANSFER_OPEN_POS;
 
-    //Flowers
+    // Flowers
     public static final double FLOWERSLEFT_UP = FLOWERSLEFT_UP_POS;
     public static final double FLOWERSRIGHT_UP = FLOWERSRIGHT_UP_POS;
     public static final double FLOWERSLEFT_DOWN = FLOWERSLEFT_DOWN_POS;
     public static final double FLOWERSRIGHT_DOWN = FLOWERSRIGHT_DOWN_POS;
 
-    //Defense
+    // Defense
     public static final double DEFENSELEFT_CLOSED = DEFENSELEFT_CLOSED_POS;
     public static final double DEFENSERIGHT_CLOSED = DEFENSERIGHT_CLOSED_POS;
     public static final double DEFENSELEFT_OPEN  = DEFENSELEFT_OPEN_POS;
     public static final double DEFENSERIGHT_OPEN = DEFENSERIGHT_OPEN_POSE;
+
+    // Angulo
+    public static final double ANGLE_CLOSED = ANGLE_CLOSE_POS;
+    public static final double ANGLE_OPEN = ANGLE_OPEN_POS;
 
     // --- 2. Init method ---
     public void init(HardwareMap hwMap) {
@@ -108,6 +122,7 @@ public class Hardware {
         flowersRightServo = hwMap.get(Servo.class, "flowersRight");
         defenseLeftServo = hwMap.get(Servo.class, "defenseLeft");
         defenseRightServo = hwMap.get(Servo.class, "defenseRight");
+        angleServo = hwMap.get(Servo.class, "angle");
 
         // Setup initial positions
         transferServo.setPosition(TRANSFER_CLOSED);
@@ -117,6 +132,35 @@ public class Hardware {
 
         defenseLeftServo.setPosition(DEFENSELEFT_CLOSED);
         defenseRightServo.setPosition(DEFENSERIGHT_CLOSED);
+
+        angleServo.setPosition(ANGLE_OPEN);
+
+        // G. Battery Voltage Sensor
+        batteryVoltageSensor = null;
+        for (VoltageSensor sensor : hwMap.voltageSensor) {
+            if (sensor != null) {
+                batteryVoltageSensor = sensor;
+                break;
+            }
+        }
+        voltageTimer.reset();
+        cachedBatteryVoltage = readRawBatteryVoltage();
+    }
+
+    private double readRawBatteryVoltage() {
+        if (batteryVoltageSensor == null) {
+            return Constants.NOMINAL_VOLTAGE;
+        }
+        double v = batteryVoltageSensor.getVoltage();
+        return (v > 1.0) ? v : Constants.NOMINAL_VOLTAGE;
+    }
+
+    public double getBatteryVoltage() {
+        if (voltageTimer.milliseconds() >= VOLTAGE_CACHE_MS) {
+            cachedBatteryVoltage = readRawBatteryVoltage();
+            voltageTimer.reset();
+        }
+        return cachedBatteryVoltage;
     }
 
     private void configureDriveMotors() {

@@ -20,7 +20,7 @@ public class TeleOpToluca extends LinearOpMode {
     private Intake intake;
     private Shooter shooter;
 
-    private double targetTicksPerSec = 1300.0;
+    private double targetTicksPerSec = 1100.0;
     private double maxTicksRecorded = 0.0;
     private boolean lastLb = false;
     private boolean lastRb = false;
@@ -107,6 +107,12 @@ public class TeleOpToluca extends LinearOpMode {
                     maxTicksRecorded = 0.0;
                 }
                 shooter.update(targetTicksPerSec);
+            }
+
+            if (gamepad2.dpad_up){
+                robot.angleServo.setPosition(Constants.ANGLE_CLOSE_POS);
+            } else if (gamepad2.dpad_down){
+                robot.angleServo.setPosition(Constants.ANGLE_OPEN_POS);
             }
 
             if (!shooter.isBusy() && !gamepad2.b) {

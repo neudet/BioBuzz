@@ -3,10 +3,11 @@ package org.firstinspires.ftc.teamcode.Utils;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 public class PID {
-    private final double kp;
-    private final double ki;
-    private final double kd;
-    private final double kf;
+    private double kp;
+    private double ki;
+    private double kd;
+    private double kf;
+    private final double minOutput;
     private final double maxOutput;
 
     private double lastError = 0.0;
@@ -15,16 +16,28 @@ public class PID {
     private final ElapsedTime timer = new ElapsedTime();
 
     public PID(double kp, double ki, double kd, double kf) {
-        this(kp, ki, kd, kf, 1.0);
+        this(kp, ki, kd, kf, -1.0, 1.0);
     }
 
     public PID(double kp, double ki, double kd, double kf, double maxOutput) {
+        this(kp, ki, kd, kf, -Math.abs(maxOutput), Math.abs(maxOutput));
+    }
+
+    public PID(double kp, double ki, double kd, double kf, double minOutput, double maxOutput) {
         this.kp = kp;
         this.ki = ki;
         this.kd = kd;
         this.kf = kf;
-        this.maxOutput = Math.abs(maxOutput);
+        this.minOutput = minOutput;
+        this.maxOutput = maxOutput;
         timer.reset();
+    }
+
+    public void setCoefficients(double kp, double ki, double kd, double kf) {
+        this.kp = kp;
+        this.ki = ki;
+        this.kd = kd;
+        this.kf = kf;
     }
 
     public void reset() {
@@ -34,11 +47,6 @@ public class PID {
         timer.reset();
     }
 
-    /**
-     * @param target  Objetivo en ticks/seg (o grados/ticks según el subsistema)
-     * @param current Lectura actual en las mismas unidades que target
-     * @return Potencia acotada entre [-maxOutput, maxOutput]
-     */
     public double update(double target, double current) {
         double error = target - current;
 
@@ -55,11 +63,10 @@ public class PID {
         hasLastError = true;
         lastError = error;
 
-        // Acumula integral solo cerca del objetivo (10% del target) y con tope anti-windup
         double integralBand = Math.abs(target) * 0.1;
         if (Math.abs(error) <= integralBand) {
             integralSum += error * dt;
-            double maxIntegral = (ki != 0.0) ? (maxOutput / ki) : 0.0;
+            double maxIntegral = (ki != 0.0) ? (Math.abs(maxOutput) / ki) : 0.0;
             if (maxIntegral > 0.0) {
                 integralSum = Math.max(-maxIntegral, Math.min(maxIntegral, integralSum));
             }
@@ -73,6 +80,6 @@ public class PID {
         double fTerm = kf * target;
 
         double power = pTerm + iTerm + dTerm + fTerm;
-        return Math.max(-maxOutput, Math.min(maxOutput, power));
+        return Math.max(minOutput, Math.min(maxOutput, power));
     }
 }
