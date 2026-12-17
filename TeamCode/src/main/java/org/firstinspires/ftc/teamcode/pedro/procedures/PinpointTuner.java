@@ -11,9 +11,11 @@ import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.TuningOpMode;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-import java.util.*;
+import java.util.List;
+import java.util.OptionalDouble;
 import java.util.function.Function;
 
 public class PinpointTuner extends Procedure {

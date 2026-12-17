@@ -79,22 +79,22 @@ public class Hardware {
         }
 
         // B. Chassis init
-        leftFront = hwMap.get(DcMotorEx.class, "lf");
-        leftRear = hwMap.get(DcMotorEx.class, "lr");
-        rightFront = hwMap.get(DcMotorEx.class, "rf");
-        rightRear = hwMap.get(DcMotorEx.class, "rr");
+        leftFront = hwMap.get(DcMotorEx.class, "FL");
+        leftRear = hwMap.get(DcMotorEx.class, "BL");
+        rightFront = hwMap.get(DcMotorEx.class, "FR");
+        rightRear = hwMap.get(DcMotorEx.class, "BR");
 
         // Motor direction setup
-        leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
-        leftRear.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightRear.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftRear.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightFront.setDirection(DcMotorSimple.Direction.FORWARD);
+        rightRear.setDirection(DcMotorSimple.Direction.FORWARD);
 
         // Brake for the chassis
         configureDriveMotors();
 
         // C. Shooter init
-        shooterMotor = hwMap.get(DcMotorEx.class, "shooter");
+        shooterMotor = hwMap.get(DcMotorEx.class, "flywheel");
         shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         shooterMotor.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -110,11 +110,11 @@ public class Hardware {
         // E. Intake init
         intakeLeftMotor = hwMap.get(DcMotorEx.class, "intakeLeft");
         intakeLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        intakeLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        intakeLeftMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
         intakeRightMotor = hwMap.get(DcMotorEx.class, "intakeRight");
         intakeRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        intakeRightMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        intakeRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // F. Servos init
         transferServo = hwMap.get(Servo.class, "transfer");
