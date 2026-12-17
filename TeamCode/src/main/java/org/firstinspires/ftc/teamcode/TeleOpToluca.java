@@ -18,7 +18,7 @@ public class TeleOpToluca extends LinearOpMode {
     private Intake intake;
     private Shooter shooter;
 
-    private double targetTicksPerSec = 1500.0;
+    private double targetTicksPerSec = 1200.0;
     private double maxTicksRecorded = 0.0;
     private boolean lastLb = false;
     private boolean lastRb = false;

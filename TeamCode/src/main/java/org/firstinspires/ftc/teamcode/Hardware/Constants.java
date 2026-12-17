@@ -6,12 +6,12 @@ public class Constants {
     public static double SHOOTER_TARGET_TICKS_PER_SEC = 1100.0;
     public static double SHOOTER_TOLERANCE_TICKS = 10.0;   // Banda permitida alrededor del target
     public static double SHOOTER_SETTLE_TIME_MS = 150.0;   // Tiempo continuo en velocidad antes de abrir transfer
-    public static double SHOOTER_RAMP_TIME_MS = 3000.0;    // Tiempo máximo de espera antes de abrir transfer por respaldo
+    public static double SHOOTER_RAMP_TIME_MS = 6000.0;    // Tiempo máximo de espera antes de abrir transfer por respaldo
 
-    public static double SHOOTER_KP = 0.0;
+    public static double SHOOTER_KP = 0.0002;
     public static double SHOOTER_KI = 0.0;
     public static double SHOOTER_KD = 0.0;
-    public static double SHOOTER_KF = 0.00095;
+    public static double SHOOTER_KF = 0.00065;
 
     // Shooter Timing (Milliseconds)
     public static double TIME_FOR_4_BALLS = 2000.0;
