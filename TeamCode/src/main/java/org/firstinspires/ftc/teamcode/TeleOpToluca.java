@@ -18,7 +18,7 @@ public class TeleOpToluca extends LinearOpMode {
     private Intake intake;
     private Shooter shooter;
 
-    private double targetTicksPerSec = 1100.0;
+    private double targetTicksPerSec = 1500.0;
     private double maxTicksRecorded = 0.0;
     private boolean lastLb = false;
     private boolean lastRb = false;
@@ -45,8 +45,8 @@ public class TeleOpToluca extends LinearOpMode {
 
         while (opModeIsActive()) {
             double drive = -gamepad1.left_stick_y;
-            double strafe = -gamepad1.left_stick_x;
-            double turn = -gamepad1.right_stick_x;
+            double strafe = gamepad1.left_stick_x;
+            double turn = gamepad1.right_stick_x;
 
             double lfPower = drive + strafe + turn;
             double lrPower = drive - strafe + turn;

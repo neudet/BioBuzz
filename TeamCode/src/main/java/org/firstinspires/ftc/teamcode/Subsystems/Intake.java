@@ -31,8 +31,8 @@ public class Intake {
                 intakeRightMotor.setPower(0);
                 break;
             case ON:
-                intakeLeftMotor.setPower(0);
-                intakeRightMotor.setPower(1.0);
+                intakeLeftMotor.setPower(1.0);
+                intakeRightMotor.setPower(0);
                 break;
             case REVERSE:
                 intakeLeftMotor.setPower(INTAKELEFT_REVERSE_POWER);

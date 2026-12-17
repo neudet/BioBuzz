@@ -8,10 +8,10 @@ public class Constants {
     public static double SHOOTER_SETTLE_TIME_MS = 150.0;   // Tiempo continuo en velocidad antes de abrir transfer
     public static double SHOOTER_RAMP_TIME_MS = 3000.0;    // Tiempo máximo de espera antes de abrir transfer por respaldo
 
-    public static double SHOOTER_KP = 0.0002;
-    public static double SHOOTER_KI = 0.000006;
+    public static double SHOOTER_KP = 0.0;
+    public static double SHOOTER_KI = 0.0;
     public static double SHOOTER_KD = 0.0;
-    public static double SHOOTER_KF = 0.00053;
+    public static double SHOOTER_KF = 0.00095;
 
     // Shooter Timing (Milliseconds)
     public static double TIME_FOR_4_BALLS = 2000.0;
