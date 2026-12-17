@@ -32,7 +32,7 @@ public class Turret {
     public double power;
     public double offset;
     public void init(Hardware hmap, Follower follower) {
-        torreta = hmap.turretMotor;
+        torreta = hmap.Turret;
         // Usamos RUN_WITHOUT_ENCODER porque el PID controlará la potencia manualmente
         torreta.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         torreta.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);

@@ -11,8 +11,6 @@ import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
 import java.util.List;
 
-
-// Esto es una prueba ssdsd
 @TeleOp(name = "TELEOP", group = "Toluca")
 public class TeleOpToluca extends LinearOpMode {
 
@@ -20,7 +18,7 @@ public class TeleOpToluca extends LinearOpMode {
     private Intake intake;
     private Shooter shooter;
 
-    private double targetTicksPerSec = 1300.0;
+    private double targetTicksPerSec = 1200.0; // ~4500 RPM en REV-41-1291 (28 ticks/rev)
     private double maxTicksRecorded = 0.0;
     private boolean lastLb = false;
     private boolean lastRb = false;
@@ -63,22 +61,19 @@ public class TeleOpToluca extends LinearOpMode {
                     )
             );
 
-            robot.leftFront.setPower(lfPower / max);
-            robot.leftRear.setPower(lrPower / max);
-            robot.rightFront.setPower(rfPower / max);
-            robot.rightRear.setPower(rrPower / max);
+            robot.FL.setPower(lfPower / max);
+            robot.BL.setPower(lrPower / max);
+            robot.FR.setPower(rfPower / max);
+            robot.BR.setPower(rrPower / max);
 
-            // Control manual del intake solo cuando el shooter no está ejecutando una secuencia
-            if (!shooter.isBusy()) {
-                if (gamepad1.a) {
-                    intake.setIntakeState(Intake.IntakeState.ON);
-                } else if (gamepad1.b) {
-                    intake.setIntakeState(Intake.IntakeState.OFF);
-                } else if (gamepad1.y) {
-                    intake.setIntakeState(Intake.IntakeState.REVERSE);
-                }
-                intake.update();
+            if (gamepad1.a) {
+                intake.setIntakeState(Intake.IntakeState.ON);
+            } else if (gamepad1.b) {
+                intake.setIntakeState(Intake.IntakeState.OFF);
+            } else if (gamepad1.y) {
+                intake.setIntakeState(Intake.IntakeState.REVERSE);
             }
+            intake.update();
 
             if (gamepad2.left_bumper && !lastLb) {
                 targetTicksPerSec = Math.max(0.0, targetTicksPerSec - 50.0);
@@ -92,14 +87,13 @@ public class TeleOpToluca extends LinearOpMode {
             if (gamepad2.b) {
                 // Prueba directa al 100% sin PID para medir el máximo real de ticks/s
                 shooter.stop();
-                shooter.currentTicksPerSec = robot.shooterMotor.getVelocity();
+                shooter.currentTicksPerSec = robot.shooter.getVelocity();
                 if (shooter.currentTicksPerSec > maxTicksRecorded) {
                     maxTicksRecorded = shooter.currentTicksPerSec;
                 }
-                robot.shooterMotor.setPower(1.0);
+                robot.shooter.setPower(1.0);
             } else {
                 if (gamepad2.x) {
-                    intake.setIntakeState(Intake.IntakeState.OFF);
                     shooter.fireShots(1);
                 }
                 if (gamepad2.a) {
@@ -109,16 +103,7 @@ public class TeleOpToluca extends LinearOpMode {
                 shooter.update(targetTicksPerSec);
             }
 
-            if (!shooter.isBusy() && !gamepad2.b) {
-                if (gamepad2.dpad_up) {
-                    robot.transferServo.setPosition(Constants.TRANSFER_OPEN_POS);
-                } else if (gamepad2.dpad_down) {
-                    robot.transferServo.setPosition(Constants.TRANSFER_CLOSED_POS);
-                }
-            }
-
             telemetry.addLine("=== SHOOTER ===");
-            telemetry.addData("Shooter State", shooter.shooterState);
             telemetry.addData("Modo 100% (Hold B2)", gamepad2.b);
             telemetry.addData("Target Ticks/s (LB/RB)", targetTicksPerSec);
             telemetry.addData("Actual Ticks/s", shooter.currentTicksPerSec);
@@ -127,7 +112,7 @@ public class TeleOpToluca extends LinearOpMode {
 
             telemetry.addLine("=== INTAKE & TRANSFER ===");
             telemetry.addData("Intake State", intake.intakeState);
-            telemetry.addData("Transfer Pos", robot.transferServo.getPosition());
+
             telemetry.update();
         }
     }

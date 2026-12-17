@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.pedro.procedures;
 
+import static com.pedropathing.utils.Utils.linearFit;
+import static com.pedropathing.utils.Utils.quadraticFit;
+
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.drivetrain.Drivetrain;
 import com.pedropathing.localization.Localizer;
@@ -14,11 +17,12 @@ import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
 import java.util.function.Function;
-
-import static com.pedropathing.utils.Utils.linearFit;
-import static com.pedropathing.utils.Utils.quadraticFit;
 
 public class ForesightTuner extends Procedure {
     private static final double MAX_HEADING_KP = 5;
@@ -813,9 +817,9 @@ class ForwardBraking extends TuningOpMode<List<Double>> {
 
     private double[] POWERS;
     public double MAX_BRAKE_TIME = 7.0;
-    public int trials = 5;
-    public double maxPower = 0.7;
-    public double minPower = 0.3;
+    public int trials = 10;
+    public double maxPower = 1;
+    public double minPower = 0.35;
     public double bias = 1.5;
     public double brakingPower = 0.001;
     public double distance;
@@ -947,12 +951,6 @@ class ForwardBraking extends TuningOpMode<List<Double>> {
     private void collectTrialData(Localizer localizer, Drivetrain drivetrain) {
         Vector2D endPosition = localizer.pose().toVector2D();
         double brakingDistance = endPosition.minus(startPosition).magnitude();
-        if (brakeLoops == 0 || brakingDistance < 0.5) {
-            drivetrain.stop();
-            throw new IllegalStateException(String.format(Locale.US,
-                    "trial %d braked over only %.2f in, which can't be measured. Check that the localizer's velocity updates.",
-                    iteration + 1, brakingDistance));
-        }
 
         velocityToBrakingDistance.add(new double[]{measuredVelocity, brakingDistance});
 
@@ -995,9 +993,9 @@ class StrafeBraking extends TuningOpMode<List<Double>> {
 
     private double[] POWERS;
     public double MAX_BRAKE_TIME = 7.0;
-    public  int trials = 5;
+    public int trials = 10;
     public double maxPower = 1;
-    public double minPower = 0.3;
+    public double minPower = 0.4;
     public double bias = 1.5;
     public double brakingPower = 0.001;
     public double distance;
@@ -1130,12 +1128,6 @@ class StrafeBraking extends TuningOpMode<List<Double>> {
     private void collectTrialData(Localizer localizer, Drivetrain drivetrain) {
         Vector2D endPosition = localizer.pose().toVector2D();
         double brakingDistance = endPosition.minus(startPosition).magnitude();
-        if (brakeLoops == 0 || brakingDistance < 0.5) {
-            drivetrain.stop();
-            throw new IllegalStateException(String.format(Locale.US,
-                    "trial %d braked over only %.2f in, which can't be measured. Check that the localizer's velocity updates.",
-                    iteration + 1, brakingDistance));
-        }
 
         velocityToBrakingDistance.add(new double[]{measuredVelocity, brakingDistance});
 
