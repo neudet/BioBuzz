@@ -109,11 +109,11 @@ public class TeleOpToluca extends LinearOpMode {
             }
 
             if (gamepad2.dpad_up){
-                robot.angleServo.setPosition(Constants.ANGLE_CLOSE_POS);
+                robot.flowersLeftServo.setPosition(Constants.FLOWERSLEFT_UP_POS);
+                robot.flowersRightServo.setPosition(Constants.FLOWERSRIGHT_UP_POS);
             } else if (gamepad2.dpad_down){
-                robot.angleServo.setPosition(Constants.ANGLE_OPEN_POS);
-            }
-
+                robot.flowersLeftServo.setPosition(Constants.FLOWERSLEFT_DOWN_POS);
+                robot.flowersRightServo.setPosition(Constants.FLOWERSRIGHT_DOWN_POS);            }
             if (!shooter.isBusy() && !gamepad2.b) {
                 if (gamepad2.dpad_up) {
                     robot.transferServo.setPosition(Constants.TRANSFER_OPEN_POS);

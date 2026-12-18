@@ -30,6 +30,7 @@ public class AutoRojo extends OpMode {
     private Hardware robot;
     private Intake intake;
     private Shooter shooter;
+    private Constants constants;
     private Command activeRoutine;
 
     private final ElapsedTime shootTimer = new ElapsedTime();
@@ -113,6 +114,19 @@ public class AutoRojo extends OpMode {
                 shooter.Disparo()
         );
     }
+    private Command flowerUp() {
+        return Commands.instant(() -> {
+            robot.flowersLeftServo.setPosition(Constants.FLOWERSLEFT_UP_POS);
+            robot.flowersRightServo.setPosition(Constants.FLOWERSRIGHT_UP_POS);
+        });
+    }
+
+    private Command flowerDown() {
+        return Commands.instant(() -> {
+            robot.flowersLeftServo.setPosition(Constants.FLOWERSLEFT_DOWN_POS);
+            robot.flowersRightServo.setPosition(Constants.FLOWERSRIGHT_DOWN_POS);
+        });
+    }
 
     private Command autoRoutine() {
         return sequential(
@@ -124,10 +138,12 @@ public class AutoRojo extends OpMode {
                 shootAndWait(),
                 wait3s(),
                 follow(follower, path5()),
+                flowerDown(),
                 follow(follower, path6()),
                 follow(follower, path7()),
                 shootAndWait(),
                 wait3s(),
+                flowerUp(),
                 follow(follower, path8())
         );
     }
