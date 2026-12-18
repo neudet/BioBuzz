@@ -12,6 +12,8 @@ import static org.firstinspires.ftc.teamcode.Hardware.Constants.TIME_FOR_4_BALLS
 import static org.firstinspires.ftc.teamcode.Hardware.Constants.TRANSFER_CLOSED_POS;
 import static org.firstinspires.ftc.teamcode.Hardware.Constants.TRANSFER_OPEN_POS;
 
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.commands.Commands;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -123,6 +125,10 @@ public class Shooter {
             this.shootsRemaining = numberOfShots;
             transitionTo(ShooterState.RAMPING);
         }
+    }
+
+    public Command Disparo(){
+        return Commands.instant(() -> fireShots(4));
     }
 
     public boolean isBusy() {

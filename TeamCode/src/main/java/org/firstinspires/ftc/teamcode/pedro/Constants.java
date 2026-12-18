@@ -1,12 +1,15 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.algorithm.ForesightConfig;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Matrix;
 import com.pedropathing.math.Vector2D;
+import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.PinpointConfig;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -61,25 +64,12 @@ public class Constants {
                 c.naturalStrafeDeceleration.set(96.40833824705305);
             }
     );
-    //---------------pasos para llegar directo a tunear---------------
-
-    //5.  hecho lo anterior copiar/sustituir la linea de hasta abajo de tuning por esta "@Tuner
-    //    public static Procedure tests() {
-    //        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.drivetrainConfig), (hardwareMap -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig)), null);
-    //    }"
-
-    //6.  una vez hecho el paso 5 abrir este link "http://192.168.43.1:10158" elegir la seccion de "test" y la de "localization"
-
-    //7.  Observa los movimientos, asegúrate de que avanzar aumenta y desplazarte a la izquierda aumenta.xy,  esto es al realizar el paso 6
-
-
-    //---------------aqui terminan los pasos para tunear---------------
-
-
-
 
     public static Follower create(HardwareMap h) {
-        // return new Follower(Drivetrain, Localizer, Foresight);
-        return null;
+        return new Follower(
+                new PinpointLocalizer(h, localizerConfig),
+                new Mecanum(h, drivetrainConfig),
+                new Foresight(foresightConfig)
+        );
     }
 }
